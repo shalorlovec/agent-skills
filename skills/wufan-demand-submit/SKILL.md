@@ -23,8 +23,13 @@ description: >-
 
 ## 标准执行流程（严格遵守）
 
-### 第 1 步：收集与核对必填字段
-在生成提交 JSON 前，先从当前上下文提取并核对以下字段：
+### 第 1 步：撰写场景与核对受控字段
+
+在生成提交 JSON 前，**务必先读取以下两份参考规范**：
+- 撰写 `bugscene` 正文前 → 读取 [references/bugscene-guide.md](references/bugscene-guide.md)（五维度高质量模板、禁止编造数字、排除方案类问题、原话保真原则）。
+- 选择 `productline_create` / `module_create` 前 → 读取 [references/module-catalog.md](references/module-catalog.md)（全产品线受控模块目录与易错边界说明）。
+
+核对以下字段：
 
 | 字段 | 必填 | 说明 |
 | :--- | :---: | :--- |
