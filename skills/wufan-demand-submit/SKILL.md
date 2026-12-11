@@ -11,13 +11,15 @@ description: >-
 - **自动路由防卡单**：服务端查「产品经理字典表」自动补齐 `product_create`、`product_yt`、`productline_yt`、`module_yt`、`rd_yt`、`ued_yt`、`product_module` 等全部路由字段，提交即路由到对应产品经理。
 - **默认只读安全锁**：默认仅执行 `dry_run=true`（0 写入），必须用户明确确认后才加 `--submit --confirm` 正式建单。
 
-## 前置环境要求
+## 首次使用配置（粘贴一次，永久自动记住）
 
-使用前需在本机环境变量中配置悟帆 Webhook 地址（**切勿将真实 Webhook 地址硬编码进任何代码或文档**）：
+脚本按以下顺序自动读取悟帆 Webhook 地址：`--webhook-url` > 环境变量 `WUFAN_DEMAND_WEBHOOK_URL` > 本机配置文件 `~/.config/wufan-demand-submit/config.json`（权限 `600`）。
 
-```bash
-export WUFAN_DEMAND_WEBHOOK_URL="<管理员提供的悟帆 Webhook 地址>"
-```
+- **首次使用**：直接运行脚本若返回 `webhook_url_missing`（退出码 `2`），请向用户索取管理员提供的悟帆 Webhook 地址一次，并执行下方命令持久化保存（之后无需配置 `~/.zshrc` 或重复粘贴）：
+  ```bash
+  python3 scripts/submit_via_webhook.py --set-webhook-url "<管理员提供的悟帆 Webhook 地址>"
+  ```
+- **安全约束**：切勿将真实 Webhook 地址写入项目仓库、文档或聊天公开记录中。
 
 ## 标准执行流程（严格遵守）
 

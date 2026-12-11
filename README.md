@@ -26,12 +26,15 @@ cp -r agent-skills/skills/wufan-demand-submit ~/.agents/skills/
 
 ---
 
-## 使用前配置
+## 首次使用配置（粘贴一次，永久自动记住）
 
-`wufan-demand-submit` 不在仓库中硬编码任何 Webhook 地址或凭证。使用前请向管理员获取内部 Webhook 地址，并在本机环境变量中配置（建议写入 `~/.zshrc` 或 `~/.bash_profile`）：
+`wufan-demand-submit` 不在仓库中硬编码任何 Webhook 地址或凭证。首次使用时只需粘贴一次管理员提供的 Webhook 地址，脚本会自动保存到本机 `~/.config/wufan-demand-submit/config.json`（权限 `600`），**无需折腾 `~/.zshrc`**：
 
 ```bash
-export WUFAN_DEMAND_WEBHOOK_URL="<管理员提供的悟帆 Webhook 地址>"
+python3 ~/.agents/skills/wufan-demand-submit/scripts/submit_via_webhook.py \
+  --set-webhook-url "<管理员提供的悟帆 Webhook 地址>"
 ```
+
+*(如果直接在交互式终端运行 `--input demand.json` 且尚未配置，脚本也会自动提示你粘贴一次并记住；同时依然兼容 `WUFAN_DEMAND_WEBHOOK_URL` 环境变量。)*
 
 详细用法见 [skills/wufan-demand-submit/SKILL.md](skills/wufan-demand-submit/SKILL.md)。
